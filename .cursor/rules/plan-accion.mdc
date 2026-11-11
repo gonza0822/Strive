@@ -1,0 +1,23 @@
+---
+description: Seguir el plan de acción por fases — una fase por vez, sin saltar
+alwaysApply: true
+---
+
+# Plan de acción (obligatorio)
+
+Leer primero **`docs/fase-actual.md`**. Detalle de fases: **`docs/plan-accion.md`**. Reglas de negocio: **`docs/especificacion-funcional.md`**.
+
+Este proyecto es **Strive**: gestión de planes (objetivos, camino, progreso y salud). No es Finza ni Camino: no traer cuentas, gastos, tarjetas ni la agenda de Camino.
+
+## Ritmo
+
+- Trabajar **solo** la fase en “Siguiente a hacer”.
+- No arrancar la N+1 en el mismo turno salvo que el usuario lo pida.
+- Colecciones MongoDB: **solo** el modelo de esa fase. Prohibido crear el schema del MVP entero de una.
+- No Atlas, Vercel, Electron, Capacitor ni el agente de IA hasta que el plan lo indique (después del MVP manual).
+
+## Cuándo está “terminada”
+
+El código no basta. Una fase pasa a **Hechas** solo si el usuario la usó o dijo ok.
+
+Entonces: actualizar `docs/fase-actual.md`, tildar el checklist en `docs/plan-accion.md`, y parar.

@@ -1,0 +1,23 @@
+---
+description: Las mutaciones se ven al instante y se confirman en la base después
+alwaysApply: true
+---
+
+# Actualización optimista
+
+Toda acción que guarda en el servidor (Server Action, Route Handler) y cambia lo que la persona ve — tilde, quitar, reordenar, peso, archivar, formularios — se refleja **en el mismo click**, antes de que responda la base.
+
+## Cómo
+
+1. Actualizar el estado local (o `useOptimistic`) con el resultado esperado.
+2. Recién ahí llamar al servidor.
+3. Si falla, **volver al estado anterior** y mostrar el error de `lib/content/` (qué pasó y qué puede hacer).
+4. Si llega una respuesta vieja mientras hay un guardado más nuevo en curso, ignorarla. No pisar el cambio reciente con datos de antes.
+
+## No hacer
+
+- Dejar el control esperando el round-trip para cambiar de aspecto (form action que recién se ve al revalidar).
+- Bloquear el botón con un spinner como única señal, salvo que la acción no tenga un resultado visible (por ejemplo, un envío sin lista).
+- Aplicar el dato del servidor si la persona ya hizo otro cambio encima.
+
+El porcentaje, el tachado y la fila que desaparece salen del estado local. La base confirma; no es la que pinta el click.

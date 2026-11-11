@@ -1,0 +1,25 @@
+---
+description: Textos de UI para el usuario final — nunca notas técnicas ni mensajes al desarrollador
+alwaysApply: true
+---
+
+# Copy visible: solo para el usuario
+
+Todo lo que se ve o se lee en la app (pantallas, botones, errores, alertas, vacíos, `aria-label`, meta title/description) está escrito **para la persona que usa la app**, no para el agente ni para el equipo.
+
+## Hacer
+
+- Español de producto, claro y breve. Textos en `lib/content/`.
+- Errores: qué pasó y qué puede hacer. Ej.: “Email o contraseña incorrectos.”
+- Alertas: impacto en su objetivo o su plan, no en el stack. Ej.: “Vas atrasado: a esta fecha deberías ir en 55% y vas en 42%.”
+
+## No hacer (en la UI)
+
+- Notas de implementación: “MongoDB”, “siguiente fase”, “Auth.js”, “recargá para probar la sesión”.
+- Instrucciones de cómo se programó el control.
+- Jerga de desarrollo, stack traces, nombres de colecciones, “WIP”, “TODO”.
+- Dejar carteles para el developer “para que se acuerde” adentro de la app.
+
+Esos detalles van en comentarios de código (inglés), `docs/` o el chat. **Nunca en la interfaz.**
+
+Si un control es interactivo, la pista va en `aria-label` corta (accesibilidad), no en un párrafo visible de “cómo usar esto”.

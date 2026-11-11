@@ -1,0 +1,64 @@
+---
+description: Capacitor para Android/iOS — solo cuando el plan de acción llegue a esa fase
+alwaysApply: true
+---
+
+# Capacitor (mobile app)
+
+**No implementar hasta la fase móvil** en `docs/plan-accion.md`. Esta rule define cómo se hace cuando llegue.
+
+Para Android / iOS usar siempre **Capacitor**. Next.js sigue siendo el backend/web; Capacitor es el **shell nativo** (WebView) que carga la app.
+
+## Stack
+
+- **@capacitor/core**, **@capacitor/cli**, **@capacitor/android**, **@capacitor/ios** (última estable).
+- Config: **`capacitor.config.ts`** + placeholder en **`capacitor/www/`**.
+- URL de producción en **`capacitor/app-config.json`** (generada por `scripts/prepare-capacitor-config.mjs`).
+- **No** usar Cordova, React Native, Flutter ni Expo salvo decisión explícita documentada.
+
+## Cómo funciona
+
+- En **prod**: `server.url` apunta a `APP_URL` (Vercel). Auth, MongoDB y Server Actions siguen en Next.js.
+- **Nunca** sincronizar/empaquetar con `localhost`.
+- Android: Android Studio (`npm run cap:open:android`).
+- iOS: requiere **macOS** + Xcode (`npm run cap:open:ios`).
+
+## Scripts
+
+```bash
+# PowerShell
+$env:APP_URL="https://tu-app.vercel.app"
+npm run cap:sync          # prepare + cap sync
+npm run cap:open:android  # Android Studio
+npm run cap:open:ios      # Xcode (macOS)
+```
+
+## Descarga (UI)
+
+- Botón del sidebar: en **móvil** usa `NEXT_PUBLIC_ANDROID_DOWNLOAD_URL` / `NEXT_PUBLIC_IOS_DOWNLOAD_URL`.
+- En **desktop** usa `NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL` (Electron).
+- Ocultar el CTA si ya corre dentro de Capacitor (`Capacitor.isNativePlatform()`) o Electron.
+
+## Google OAuth en móvil
+
+Google **bloquea OAuth dentro de WebViews** (user agent con `; wv)`). En Capacitor:
+
+- `android.overrideUserAgent` / `ios.overrideUserAgent` → UA tipo Chrome/Safari.
+- `server.allowNavigation` incluye dominios de Google + host de Vercel.
+- Cookies de terceros habilitadas en `MainActivity`.
+
+## Logout en Android
+
+En WebView Android las cookies de sesión a veces **no se persisten borradas** al disco.
+
+- Logout vía **`signOutClient`**: Auth.js + `CapacitorCookies.clearCookies` **solo del origin de esta app** (no `clearAllCookies`, para no borrar la sesión de Google).
+- `MainActivity.onPause` → `CookieManager.flush()`; `onCreate(null)` para no restaurar stack viejo del WebView.
+
+El selector nativo de cuentas de Android **no aparece en WebView**. Para el picker del sistema haría falta Custom Tabs / navegador externo.
+
+## Qué no hacer
+
+- No mover lógica de negocio a plugins nativos innecesarios.
+- No poner secretos (`MONGODB_URI`, `AUTH_SECRET`) en el proyecto Android/iOS.
+- No reemplazar Capacitor por otra herramienta móvil sin documentarlo.
+- No llamar `signOut` de `next-auth/react` a pelo en móvil sin limpiar cookies nativas.

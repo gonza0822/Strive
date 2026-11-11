@@ -1,0 +1,27 @@
+---
+description: Toda UI (diseño, componente, pantalla) usa la skill ui-ux-pro-max
+alwaysApply: true
+---
+
+# UI: skill ui-ux-pro-max (obligatoria)
+
+Antes de **diseñar, crear, rediseñar o retocar** cualquier pantalla, componente, layout o estilo: leer y seguir **`.cursor/skills/ui-ux-pro-max/SKILL.md`**. No improvisar paleta, tipografía ni patrón visual.
+
+## Flujo
+
+1. Si existe **`design-system/strive/MASTER.md`**, usarlo. Si hay `design-system/strive/pages/<pagina>.md`, esa página pisa el Master.
+2. Si no hay Master (primera UI del proyecto): correr el script de la skill con `--design-system --persist -p "Strive"` y query tipo `goal planning productivity dashboard saas`.
+3. Stack de búsqueda: **`nextjs`** (y `html-tailwind` si hace falta utilidades). Charts: dominio `chart` + **Recharts** (rule `ui-libraries`).
+4. Complementar con `--domain ux` (accesibilidad, hover, focus) cuando la pantalla sea interactiva.
+
+```powershell
+python .cursor/skills/ui-ux-pro-max/scripts/search.py "goal planning productivity dashboard" --design-system --persist -p "Strive"
+```
+
+## No negociable (skill)
+
+- Sin emojis como íconos; SVG de un set (p. ej. Lucide).
+- `cursor-pointer` y hover/focus visibles en todo lo clickeable.
+- Contraste suficiente; no animar LCP; respetar `prefers-reduced-motion`.
+- Librerías de UI: las de `ui-libraries.mdc` (Motion, Recharts, TanStack Table, dnd-kit). No otras.
+- **Identidad Strive:** no copiar layout ni paleta de Camino ni de Finza. Colores y forma en `design-system/strive/MASTER.md`.

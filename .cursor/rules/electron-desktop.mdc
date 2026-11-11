@@ -1,0 +1,45 @@
+---
+description: Electron como app de escritorio — solo cuando el plan de acción llegue a esa fase
+alwaysApply: true
+---
+
+# Electron (desktop app)
+
+**No implementar hasta la fase de escritorio** en `docs/plan-accion.md`. Esta rule define cómo se hace cuando llegue.
+
+La app se empaqueta con **Electron**. Next.js sigue siendo el backend/web; Electron es un **shell nativo** que carga la app.
+
+## Stack
+
+- **Electron** (última estable en `devDependencies`) + **electron-builder** para instaladores.
+- Código del shell en **`electron/`** (`main.js`, `preload.js`) — CommonJS.
+- **No** mover lógica de negocio a Electron; auth, MongoDB y Server Actions permanecen en Next.js.
+
+## Cómo funciona
+
+- En **dev**: `npm run electron:dev` abre Electron contra `AUTH_URL` / `http://localhost:3000` (correr `npm run dev` en paralelo).
+- En **prod empaquetada**: la ventana carga `APP_URL` (URL de Vercel). **Nunca** empaquetar con `localhost`.
+- Build: `$env:APP_URL="https://tu-app.vercel.app"; npm run electron:build` y subir el nuevo `.exe` al Release.
+- `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`. Enlaces externos → `shell.openExternal`.
+
+## Build y descarga
+
+```bash
+npm run electron:build
+```
+
+- Salida en **`dist/desktop/`** (NSIS `.exe` en Windows, etc.).
+- **No** subir el `.exe` a `public/` ni a Vercel (peso ~150MB + `*.exe` en `.gitignore`).
+- Publicar el instalador en **GitHub Releases** y definir en Vercel `NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL`.
+- El botón del sidebar elige Electron / Android / iOS según el dispositivo.
+
+## UI
+
+- Botón “Descargar app” en el sidebar — textos en `lib/content/app.ts`.
+- No mostrar el CTA cuando `window.appShell.isDesktop` es true (ya está en la app).
+
+## Qué no hacer
+
+- No instalar Express/Nest “por Electron”.
+- No poner secretos (`MONGODB_URI`, `AUTH_SECRET`) en el bundle de Electron.
+- No desactivar `contextIsolation` ni habilitar `nodeIntegration` en el renderer.
