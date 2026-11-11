@@ -246,7 +246,7 @@ function quoteNames(names: string[]): string {
 }
 
 /** Indexes every task the plan is showing, including subtasks. */
-function indexTasks(groups: PlanTaskView[][]) {
+function indexTasks(tasks: PlanTaskView[]) {
   const done = new Map<string, boolean>();
   const depends = new Map<string, { id: string; name: string }[]>();
   const names = new Map<string, string>();
@@ -258,7 +258,7 @@ function indexTasks(groups: PlanTaskView[][]) {
     if (task.subtasks.length === 0) leaves.add(task.id);
     task.subtasks.forEach(visit);
   };
-  groups.flat().forEach(visit);
+  tasks.forEach(visit);
   return { done, depends, names, leaves };
 }
 
@@ -917,7 +917,9 @@ function StageCard({
 
   useEffect(() => {
     const token = onTasks(stage.id, tasks);
-    return () => onTasks(stage.id, null, token);
+    return () => {
+      onTasks(stage.id, null, token);
+    };
   }, [onTasks, stage.id, tasks]);
 
   /** Paints the next list now and restores it when that save is the latest one and fails. */
