@@ -68,6 +68,9 @@ next-env.d.ts
 /overlay-*.png
 /home-trail.png
 
+__pycache__/
+*.pyc
+
 # os / editor junk
 .DS_Store
 Thumbs.db
