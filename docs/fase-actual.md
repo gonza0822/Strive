@@ -2,6 +2,8 @@
 
 **Siguiente a hacer:** ninguna. El MVP manual está cerrado.
 
+**Publicada:** https://strive-kohl.vercel.app — código en https://github.com/gonza0822/Strive (privado)
+
 **Estado:** cerrado  
 **Último cierre:** Fase 16 — Cierre del MVP (confirmado, plan de vacaciones armado y cerrado)
 
