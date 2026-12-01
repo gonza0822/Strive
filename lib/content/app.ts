@@ -3,6 +3,7 @@ import { brandAssets } from "@/lib/content/home";
 export const appContent = {
   appName: "Strive",
   tagline: "Convertí un objetivo en un plan y mirá si vas a llegar a tiempo.",
+  downloadApp: "Descargar app",
   logoSrc: brandAssets.logoSrc,
   logoAlt: brandAssets.logoAlt,
   auth: {

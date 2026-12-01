@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { shellContent } from "@/lib/content/shell";
 import { BrandLockup } from "@/components/layout/BrandLockup";
+import { DesktopDownload } from "@/components/layout/DesktopDownload";
 import { Icon } from "@/components/layout/Icon";
 import { cn } from "@/lib/utils/cn";
 
@@ -83,6 +84,7 @@ export function AppShell({ name, email, children }: AppShellProps) {
           </nav>
         </div>
         <div className="flex flex-col gap-5">
+          <DesktopDownload className="w-full" />
           <div className="rounded-xl bg-background p-4">
             <Icon name="route" className="h-5 w-5 text-cta" />
             <p className="mt-2.5 text-[13px] leading-5 font-semibold text-ink">
@@ -142,6 +144,7 @@ export function AppShell({ name, email, children }: AppShellProps) {
             </p>
           </div>
           <div className="flex items-center gap-3">
+            <DesktopDownload className="px-2 lg:hidden" />
             <p className="hidden items-center gap-2 text-xs text-muted xl:flex">
               <Icon name="lock" className="h-3.5 w-3.5" />
               {shellContent.pace}

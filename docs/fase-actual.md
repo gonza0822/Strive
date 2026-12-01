@@ -1,10 +1,10 @@
 # Fase actual
 
-**Siguiente a hacer:** nada numerado. El plan de fases termina en la 17. Lo que sigue (publicar este agente, Electron o Capacitor) solo si lo pedís.
+**Siguiente a hacer:** App de escritorio (Electron). La ventana abre el sitio publicado. El instalador se publica aparte.
 
-**Publicada:** https://strive-kohl.vercel.app — código en https://github.com/gonza0822/Strive (privado). El agente de esta fase todavía no está en el sitio publicado.
+**Publicada:** https://strive-kohl.vercel.app — código en https://github.com/gonza0822/Strive (privado). El agente ya está en el sitio.
 
-**Estado:** a la espera  
+**Estado:** en curso  
 **Último cierre:** Fase 17 — Agente de IA (confirmado)
 
 ## Hechas
