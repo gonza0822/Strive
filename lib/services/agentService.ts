@@ -159,7 +159,13 @@ function fitProposal(proposal: Proposal, plan: ObjectivePlanView): Proposal {
     }
     if (existing.has(stage.name)) {
       earlier.add(stage.name);
-      stages.push({ name: stage.name, tasks, tasksOnly: true });
+      stages.push({
+        name: stage.name,
+        tasks,
+        tasksOnly: true,
+        beforeStageName: undefined,
+        beforeMilestoneName: undefined,
+      });
       continue;
     }
     const anchor = stage.beforeStageName;
@@ -173,15 +179,17 @@ function fitProposal(proposal: Proposal, plan: ObjectivePlanView): Proposal {
     stages.push({
       name: stage.name,
       tasks,
-      ...(placed && anchor ? { beforeStageName: anchor } : {}),
-      ...(beforeMilestone ? { beforeMilestoneName: beforeMilestone } : {}),
+      tasksOnly: undefined,
+      beforeStageName: placed && anchor ? anchor : undefined,
+      beforeMilestoneName: beforeMilestone,
     });
   }
   const known = new Set([...existing, ...earlier]);
-  const milestones = proposal.milestones.map((milestone) => {
-    if (!milestone.afterStageName || !known.has(milestone.afterStageName)) return { name: milestone.name };
-    return milestone;
-  });
+  const milestones = proposal.milestones.map((milestone) => ({
+    name: milestone.name,
+    afterStageName:
+      milestone.afterStageName && known.has(milestone.afterStageName) ? milestone.afterStageName : undefined,
+  }));
   const taskNames = new Set<string>();
   for (const item of plan.items) {
     if (item.kind !== "stage") continue;
@@ -193,32 +201,35 @@ function fitProposal(proposal: Proposal, plan: ObjectivePlanView): Proposal {
   for (const stage of stages) {
     for (const task of stage.tasks) taskNames.add(task.name);
   }
-  const resources = proposal.resources.flatMap((resource) => {
-    if (resource.place === "OBJETIVO") return [{ name: resource.name, kind: resource.kind, place: "OBJETIVO" as const }];
+  const resources: Proposal["resources"] = [];
+  for (const resource of proposal.resources) {
+    if (resource.place === "OBJETIVO") {
+      resources.push({ name: resource.name, kind: resource.kind, place: "OBJETIVO", placeName: undefined });
+      continue;
+    }
     if (resource.place === "ETAPA" && resource.placeName && known.has(resource.placeName)) {
-      return [{ name: resource.name, kind: resource.kind, place: "ETAPA" as const, placeName: resource.placeName }];
+      resources.push({ name: resource.name, kind: resource.kind, place: "ETAPA", placeName: resource.placeName });
+      continue;
     }
     if (resource.place === "TAREA" && resource.placeName && taskNames.has(resource.placeName)) {
-      return [{ name: resource.name, kind: resource.kind, place: "TAREA" as const, placeName: resource.placeName }];
+      resources.push({ name: resource.name, kind: resource.kind, place: "TAREA", placeName: resource.placeName });
     }
-    return [];
-  });
-  const metrics = proposal.metrics.flatMap((metric) => {
+  }
+  const metrics: Proposal["metrics"] = [];
+  for (const metric of proposal.metrics) {
     if (!metricValueFits(metric.kind, metric.currentValue) || !metricValueFits(metric.kind, metric.targetValue)) {
-      return [];
+      continue;
     }
     const unit = metric.kind === "SI_NO" || metric.kind === "PORCENTAJE" ? undefined : metric.unit;
-    return [
-      {
-        name: metric.name,
-        kind: metric.kind,
-        currentValue: metric.currentValue,
-        targetValue: metric.targetValue,
-        successCriterion: metric.successCriterion,
-        ...(unit ? { unit } : {}),
-      },
-    ];
-  });
+    metrics.push({
+      name: metric.name,
+      kind: metric.kind,
+      unit,
+      currentValue: metric.currentValue,
+      targetValue: metric.targetValue,
+      successCriterion: metric.successCriterion,
+    });
+  }
   return { stages, milestones, resources, metrics };
 }
 
