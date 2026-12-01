@@ -114,10 +114,10 @@ export function AppShell({ name, email, children }: AppShellProps) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 items-center justify-between gap-3 border-b border-border bg-surface px-4 sm:h-20 sm:px-8 lg:px-12">
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="lg:hidden">
-              <BrandLockup />
+        <header className="flex h-16 items-center justify-between gap-2 border-b border-border bg-surface px-4 sm:h-20 sm:gap-3 sm:px-8 lg:px-12">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <div className="shrink-0 lg:hidden">
+              <BrandLockup compact />
             </div>
             <nav aria-label={shellContent.navLabel} className="flex items-center gap-1 lg:hidden">
               {links.map((link) => {
@@ -128,7 +128,7 @@ export function AppShell({ name, email, children }: AppShellProps) {
                     href={link.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "cursor-pointer rounded-md px-2 py-1 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta",
+                      "cursor-pointer rounded-md px-2 py-1 text-sm font-medium whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta",
                       active ? "text-cta" : "text-muted hover:text-ink",
                     )}
                   >
@@ -143,8 +143,8 @@ export function AppShell({ name, email, children }: AppShellProps) {
               <span className="truncate font-semibold text-ink">{crumbLabel(pathname)}</span>
             </p>
           </div>
-          <div className="flex items-center gap-3">
-            <DesktopDownload className="px-2 lg:hidden" />
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+            <DesktopDownload iconOnly className="lg:hidden" />
             <p className="hidden items-center gap-2 text-xs text-muted xl:flex">
               <Icon name="lock" className="h-3.5 w-3.5" />
               {shellContent.pace}

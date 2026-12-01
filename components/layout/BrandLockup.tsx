@@ -6,10 +6,11 @@ import { cn } from "@/lib/utils/cn";
 interface BrandLockupProps {
   href?: string;
   tone?: "ink" | "onBrand";
+  compact?: boolean;
 }
 
 /** Logo mark already in the product, plus the word Strive. */
-export function BrandLockup({ href = "/", tone = "ink" }: BrandLockupProps) {
+export function BrandLockup({ href = "/", tone = "ink", compact = false }: BrandLockupProps) {
   const className = "flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta";
 
   const mark = (
@@ -25,6 +26,7 @@ export function BrandLockup({ href = "/", tone = "ink" }: BrandLockupProps) {
       <span
         className={cn(
           "text-[1.35rem] leading-none font-bold tracking-tight",
+          compact ? "hidden sm:inline" : "",
           tone === "onBrand" ? "text-white" : "text-ink",
         )}
       >

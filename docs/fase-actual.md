@@ -1,11 +1,11 @@
 # Fase actual
 
-**Siguiente a hacer:** App de escritorio (Electron). La ventana abre el sitio publicado. El instalador se publica aparte.
+**Siguiente a hacer:** App del celular (Capacitor). Primero Android. iOS cuando haya una Mac. Solo si lo pedís.
 
 **Publicada:** https://strive-kohl.vercel.app — código en https://github.com/gonza0822/Strive (privado). El agente ya está en el sitio.
 
-**Estado:** en curso  
-**Último cierre:** Fase 17 — Agente de IA (confirmado)
+**Estado:** a la espera  
+**Último cierre:** App de escritorio (Electron, confirmado)
 
 ## Hechas
 
@@ -29,6 +29,7 @@
 - 15 Historial (cambios del plan en un botón que abre el listado con búsqueda; no mueven el porcentaje; confirmado)
 - 16 Cierre del MVP (cuenta y salir, archivar con confirmación, cancelar y retomar; pasada real de crear, armar, tachar, ver la salud y cerrar; confirmado)
 - 17 Agente de IA (chat al costado: propone etapas, tareas, hitos, recursos y resultados, y el plan cambia solo si los aceptás; confirmado)
+- Escritorio (Electron: la ventana abre el sitio publicado y el instalador se descarga desde el menú; confirmado)
 
 ## Cómo actualizar
 
