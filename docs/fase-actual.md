@@ -1,11 +1,11 @@
 # Fase actual
 
-**Siguiente a hacer:** ninguna. El MVP manual está cerrado.
+**Siguiente a hacer:** nada numerado. El plan de fases termina en la 17. Lo que sigue (publicar este agente, Electron o Capacitor) solo si lo pedís.
 
-**Publicada:** https://strive-kohl.vercel.app — código en https://github.com/gonza0822/Strive (privado)
+**Publicada:** https://strive-kohl.vercel.app — código en https://github.com/gonza0822/Strive (privado). El agente de esta fase todavía no está en el sitio publicado.
 
-**Estado:** cerrado  
-**Último cierre:** Fase 16 — Cierre del MVP (confirmado, plan de vacaciones armado y cerrado)
+**Estado:** a la espera  
+**Último cierre:** Fase 17 — Agente de IA (confirmado)
 
 ## Hechas
 
@@ -28,6 +28,7 @@
 - 14 Notas (texto en el objetivo; no es una tarea y no entra al progreso; confirmado)
 - 15 Historial (cambios del plan en un botón que abre el listado con búsqueda; no mueven el porcentaje; confirmado)
 - 16 Cierre del MVP (cuenta y salir, archivar con confirmación, cancelar y retomar; pasada real de crear, armar, tachar, ver la salud y cerrar; confirmado)
+- 17 Agente de IA (chat al costado: propone etapas, tareas, hitos, recursos y resultados, y el plan cambia solo si los aceptás; confirmado)
 
 ## Cómo actualizar
 

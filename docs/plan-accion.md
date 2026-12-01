@@ -295,6 +295,19 @@
 
 ---
 
+## Fase 17 — Agente de IA
+
+**Para qué:** proponer el camino y cambiar el plan solo si lo aceptás.
+
+| Incluye | No incluye |
+| --- | --- |
+| Chat al costado: responde solo sobre este plan y Strive, y propone etapas, tareas, hitos, recursos y resultados; la etapa dice si va al final o antes de otra; aceptar o rechazar | Borrar, tachar o reordenar lo que ya está; temas ajenos al plan |
+| La propuesta no se guarda hasta aceptarla | Electron / Capacitor / adjuntos |
+
+**Listo cuando:** pedís un camino, lo ves antes de guardarlo, y al aceptarlo aparecen las etapas en el plan. Si lo rechazás, el plan queda igual.
+
+---
+
 ## Después del MVP (no mezclar ahora)
 
 | Cuando | Qué |
@@ -327,3 +340,4 @@ Estado vivo: `docs/fase-actual.md`.
 - [x] 14 Notas
 - [x] 15 Historial
 - [x] 16 Cierre del MVP
+- [x] 17 Agente de IA

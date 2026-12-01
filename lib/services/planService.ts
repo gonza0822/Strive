@@ -482,6 +482,68 @@ export async function getObjectivePlan(
   };
 }
 
+/** Moves a new stage to sit just before the named one. An unknown name stays at the end. */
+export async function placeStageBefore(
+  ownerId: string,
+  objectiveId: string,
+  stageId: string,
+  beforeStageName: string,
+) {
+  await connectMongo();
+  const plan = await editablePlan(ownerId, objectiveId);
+  if (!plan || !mongoose.isValidObjectId(stageId) || !beforeStageName) return false;
+
+  const [items, stages] = await Promise.all([
+    syncRoad(ownerId, plan._id),
+    Stage.find({ ownerId, planId: plan._id }).select("name").lean(),
+  ]);
+  const nameById = new Map(stages.map((stage) => [String(stage._id), stage.name]));
+  const movingIndex = items.findIndex((item) => item.kind === "ETAPA" && String(item.refId) === stageId);
+  if (movingIndex < 0) return false;
+
+  const sequence = items.map((item) => item._id);
+  const [moving] = sequence.splice(movingIndex, 1);
+  const anchorIndex = sequence.findIndex((id) => {
+    const item = items.find((row) => String(row._id) === String(id));
+    return item?.kind === "ETAPA" && nameById.get(String(item.refId)) === beforeStageName;
+  });
+  if (!moving || anchorIndex < 0) return false;
+  sequence.splice(anchorIndex, 0, moving);
+  await writeRoadOrder(ownerId, plan._id, sequence);
+  return true;
+}
+
+/** Moves a new stage to sit just before the named milestone. An unknown name stays at the end. */
+export async function placeStageBeforeMilestone(
+  ownerId: string,
+  objectiveId: string,
+  stageId: string,
+  beforeMilestoneName: string,
+) {
+  await connectMongo();
+  const plan = await editablePlan(ownerId, objectiveId);
+  if (!plan || !mongoose.isValidObjectId(stageId) || !beforeMilestoneName) return false;
+
+  const [items, milestones] = await Promise.all([
+    syncRoad(ownerId, plan._id),
+    Milestone.find({ ownerId, planId: plan._id }).select("name").lean(),
+  ]);
+  const nameById = new Map(milestones.map((milestone) => [String(milestone._id), milestone.name]));
+  const movingIndex = items.findIndex((item) => item.kind === "ETAPA" && String(item.refId) === stageId);
+  if (movingIndex < 0) return false;
+
+  const sequence = items.map((item) => item._id);
+  const [moving] = sequence.splice(movingIndex, 1);
+  const anchorIndex = sequence.findIndex((id) => {
+    const item = items.find((row) => String(row._id) === String(id));
+    return item?.kind === "HITO" && nameById.get(String(item.refId)) === beforeMilestoneName;
+  });
+  if (!moving || anchorIndex < 0) return false;
+  sequence.splice(anchorIndex, 0, moving);
+  await writeRoadOrder(ownerId, plan._id, sequence);
+  return true;
+}
+
 /** Appends a stage on the user's plan for this objective. */
 export async function addStage(ownerId: string, input: StageInput) {
   await connectMongo();

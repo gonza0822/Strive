@@ -5,7 +5,7 @@ import { auth } from "@/auth";
 import { Icon } from "@/components/layout/Icon";
 import { LiveGoalProgress } from "@/features/plan/components/LiveGoalProgress";
 import { PlanHealth } from "@/features/plan/components/PlanHealth";
-import { PlanBoard } from "@/features/plan/components/PlanBoard";
+import { ObjectiveRoad } from "@/features/agent/components/ObjectiveRoad";
 import { MetricReadout, PlanMetrics } from "@/features/plan/components/PlanMetrics";
 import { PlanHistory } from "@/features/plan/components/PlanHistory";
 import { PlanNotes } from "@/features/plan/components/PlanNotes";
@@ -16,6 +16,7 @@ import { objectiveStatusLabel, objectiveStatusTone } from "@/features/objectives
 import { objectiveContent } from "@/lib/content/objectives";
 import { planContent } from "@/lib/content/plan";
 import { getObjectivePlan } from "@/lib/services/planService";
+import { loadAgentThread } from "@/lib/services/agentService";
 import { cn } from "@/lib/utils/cn";
 
 /** Title uses the objective name when the signed-in user owns it. */
@@ -64,6 +65,8 @@ export default async function ObjectivePlanPage({
   const held = archived || cancelled;
   const completed = plan.status === "COMPLETADO";
   const progress = plan.progress;
+
+  const thread = held || completed ? [] : await loadAgentThread(session.user.id, plan.id);
 
   return (
     <main className="flex w-full min-w-0 flex-1 flex-col gap-8 p-4 sm:p-8 lg:p-12">
@@ -117,7 +120,13 @@ export default async function ObjectivePlanPage({
             <h2 className="text-[1.4rem] font-semibold text-ink">{planContent.heading}</h2>
             <p className="mt-2 text-[13px] leading-6 text-muted">{planContent.lead}</p>
             <div className="mt-6">
-              <PlanBoard objectiveId={plan.id} items={plan.items} locked={held || completed} />
+              <ObjectiveRoad
+                objectiveId={plan.id}
+                items={plan.items}
+                messages={thread}
+                targetDate={plan.targetDate}
+                locked={held || completed}
+              />
             </div>
           </section>
           <PlanMetrics objectiveId={plan.id} metrics={plan.metrics} locked={held || completed} />

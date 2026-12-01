@@ -26,7 +26,8 @@ interface IconProps {
     | "mail"
     | "box"
     | "note"
-    | "clock";
+    | "clock"
+    | "x";
   className?: string;
 }
 
@@ -84,6 +85,7 @@ export function Icon({ name, className = "h-5 w-5" }: IconProps) {
         </>
       ) : null}
       {name === "plus" ? <path d="M12 5v14M5 12h14" /> : null}
+      {name === "x" ? <path d="M6 6l12 12M18 6 6 18" /> : null}
       {name === "search" ? (
         <>
           <circle cx="11" cy="11" r="6" />

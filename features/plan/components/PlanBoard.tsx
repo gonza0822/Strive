@@ -946,6 +946,7 @@ function StageCard({
 
   /** Flips a leaf on screen, then stores that status. A blocked task stays as it is. */
   function onToggle(taskId: string) {
+    if (!isStoredId(taskId)) return;
     const next = toggleTask(tasksRef.current, taskId);
     const nextDone = doneFlag(next, taskId);
     if (nextDone === null) return;
@@ -986,16 +987,19 @@ function StageCard({
 
   /** Drops a task on screen, then deletes it. */
   function onRemove(taskId: string) {
+    if (!isStoredId(taskId)) return;
     apply(removeTaskFromList(tasksRef.current, taskId), () => removeTaskAction(objectiveId, taskId));
   }
 
   /** Shows the new weight in the percent, then stores it. */
   function onWeight(taskId: string, weight: number) {
+    if (!isStoredId(taskId)) return;
     apply(setLeafWeight(tasksRef.current, taskId, weight), () => setTaskWeightAction(objectiveId, taskId, weight));
   }
 
   /** Reorders on screen, then stores the new order. */
   function onReorder(next: PlanTaskView[]) {
+    if (next.some((task) => !isStoredId(task.id))) return;
     apply(next, () => reorderTasksAction(objectiveId, stage.id, next.map((task) => task.id)));
   }
 
@@ -1252,6 +1256,11 @@ function SortableRoadRow({
   );
 }
 
+/** Saved rows use a database id. A proposal preview must not be written. */
+function isStoredId(id: string): boolean {
+  return /^[a-f\d]{24}$/i.test(id);
+}
+
 /** Leaf tasks the close banner watches. A parent is open only through its subtasks. */
 function openLeaves(tasks: PlanTaskView[]): { name: string; done: boolean }[] {
   const leaves: { name: string; done: boolean }[] = [];
@@ -1395,6 +1404,7 @@ export function PlanBoard({ objectiveId, items = [], locked = false }: PlanBoard
 
   /** Hides a stage immediately and puts it back if the delete is rejected. */
   function onRemoveStage(stageId: string) {
+    if (!isStoredId(stageId)) return;
     applyRoad(
       roadRef.current.filter((item) => item.kind !== "stage" || item.stage.id !== stageId),
       () => removeStageAction(objectiveId, stageId),
@@ -1403,6 +1413,7 @@ export function PlanBoard({ objectiveId, items = [], locked = false }: PlanBoard
 
   /** Hides a milestone immediately and puts it back if the delete is rejected. */
   function onRemoveMilestone(milestoneId: string) {
+    if (!isStoredId(milestoneId)) return;
     applyRoad(
       roadRef.current.filter((item) => item.kind !== "milestone" || item.milestone.id !== milestoneId),
       () => removeMilestoneAction(objectiveId, milestoneId),
@@ -1411,6 +1422,7 @@ export function PlanBoard({ objectiveId, items = [], locked = false }: PlanBoard
 
   /** Shows the new milestone status before the server answers. */
   function onMilestoneStatus(milestoneId: string, status: "PENDIENTE" | "ALCANZADO" | "CANCELADO") {
+    if (!isStoredId(milestoneId)) return;
     applyRoad(
       roadRef.current.map((item) =>
         item.kind === "milestone" && item.milestone.id === milestoneId
@@ -1423,6 +1435,7 @@ export function PlanBoard({ objectiveId, items = [], locked = false }: PlanBoard
 
   /** Reorders the road on screen, then stores that order. */
   function onRoadReorder(next: PlanRoadItem[]) {
+    if (next.some((item) => !isStoredId(item.id))) return;
     applyRoad(next, () => reorderRoadAction(objectiveId, next.map((item) => item.id)));
   }
 
